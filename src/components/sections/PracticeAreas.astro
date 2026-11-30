@@ -1,0 +1,58 @@
+---
+import Container from "@/components/ui/Container.astro";
+import Card from "@/components/ui/Card.astro";
+import Icon from "@/components/ui/Icon.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { areas } from "@/data/areas";
+import { whatsappUrl } from "@/lib/seo";
+---
+
+<section
+  id="areas"
+  aria-labelledby="areas-title"
+  data-reveal
+  class="bg-warm-white py-16 lg:py-[6.5rem]"
+>
+  <Container>
+    <SectionHeading
+      eyebrow="Áreas de especialización"
+      title="Soluciones legales para diferentes desafíos."
+      titleId="areas-title"
+      description="Contamos con distintas áreas de práctica para brindar acompañamiento legal a personas y empresas."
+    />
+
+    <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        areas.map((area) => (
+          <Card variant="light" class="flex h-full flex-col">
+            <div class="flex h-12 w-12 items-center justify-center rounded-sm border border-line text-gold-ink">
+              <Icon name={area.icon} class="h-6 w-6" />
+            </div>
+
+            <h3 class="mt-6 font-display text-display-md text-carbon">
+              {area.title}
+            </h3>
+            <p class="mt-3 text-body text-graphite">{area.description}</p>
+
+            <ul class="mt-6 border-t border-line text-sm text-muted-ink">
+              {area.services.map((service) => (
+                <li class="border-b border-line/70 py-2.5">{service}</li>
+              ))}
+            </ul>
+
+            <a
+              href={whatsappUrl(area.whatsappContext)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-sm font-medium text-gold-ink transition-colors duration-150 hover:text-carbon focus-visible:outline-gold-ink motion-reduce:transition-none"
+            >
+              Conocer servicio
+              <Icon name="arrow-right" class="h-4 w-4" />
+              <span class="sr-only">(se abre en una pestaña nueva)</span>
+            </a>
+          </Card>
+        ))
+      }
+    </div>
+  </Container>
+</section>

@@ -3,30 +3,34 @@ import { cn } from "@/lib/cn";
 
 interface Props {
   href?: string;
-  variant?: "primary" | "secondary" | "accent";
+  variant?: "gold" | "dark" | "outline-light" | "outline-dark";
   type?: "button" | "submit";
   class?: string;
   ariaDescribedby?: string;
+  target?: string;
+  rel?: string;
 }
 
 const {
   href,
-  variant = "primary",
+  variant = "gold",
   type = "button",
   class: className,
   ariaDescribedby,
+  target,
+  rel,
 } = Astro.props;
 
 const base =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none sm:px-6";
 
 const variants = {
-  primary:
-    "border border-ink bg-ink text-ivory hover:border-graphite hover:bg-graphite",
-  secondary:
-    "border border-line bg-transparent text-ink hover:border-brass-deep hover:text-brass-deep",
-  accent:
-    "border border-brass bg-brass text-ink hover:border-brass-light hover:bg-brass-light",
+  gold: "border border-gold bg-gold text-carbon hover:border-gold-light hover:bg-gold-light focus-visible:outline-gold-light",
+  dark: "border border-carbon bg-carbon text-ivory hover:border-graphite hover:bg-graphite",
+  "outline-light":
+    "border border-gold-light bg-transparent text-gold-light hover:bg-gold-light/10 focus-visible:outline-gold-light",
+  "outline-dark":
+    "border border-gold-ink bg-transparent text-gold-ink hover:bg-gold-ink/5",
 };
 
 const classes = cn(base, variants[variant], className);
@@ -34,7 +38,13 @@ const classes = cn(base, variants[variant], className);
 
 {
   href ? (
-    <a href={href} class={classes} aria-describedby={ariaDescribedby}>
+    <a
+      href={href}
+      class={classes}
+      aria-describedby={ariaDescribedby}
+      target={target}
+      rel={target === "_blank" ? (rel ?? "noopener noreferrer") : rel}
+    >
       <slot />
     </a>
   ) : (

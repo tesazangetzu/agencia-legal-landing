@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="2" fill="#0F1B2D"/>
-  <text x="16" y="22" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#B08D57" letter-spacing="0.5">LA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lex&amp;B">
+  <rect width="32" height="32" fill="#171717"/>
+  <rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="#C5A46D" stroke-opacity="0.55"/>
+  <text x="16" y="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="600" letter-spacing="0.3" fill="#D9C49A">L&amp;B</text>
 </svg>

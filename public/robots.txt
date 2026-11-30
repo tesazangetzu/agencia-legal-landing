@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404
 
-Sitemap: https://lexaurea.example/sitemap-index.xml
+Sitemap: https://lexb.example/sitemap-index.xml

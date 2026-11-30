@@ -1,0 +1,50 @@
+---
+import Container from "@/components/ui/Container.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { methodology } from "@/data/methodology";
+---
+
+<section
+  id="metodologia"
+  aria-labelledby="method-title"
+  data-reveal
+  class="bg-warm-white py-16 lg:py-[6.5rem]"
+>
+  <Container>
+    <SectionHeading
+      eyebrow="Metodología"
+      title="Te acompañamos en cada etapa."
+      titleId="method-title"
+    />
+
+    <ol class="relative mt-14 grid gap-10 lg:grid-cols-4 lg:gap-8">
+      <span
+        class="absolute left-6 top-6 bottom-6 w-px bg-gold-ink/25 lg:hidden"
+        aria-hidden="true"></span>
+      <span
+        class="absolute left-[12.5%] right-[12.5%] top-6 hidden h-px bg-gold-ink/25 lg:block"
+        aria-hidden="true"></span>
+
+      {
+        methodology.map((step) => (
+          <li class="relative flex gap-5 lg:block">
+            <span
+              class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold-ink/40 bg-warm-white font-display text-lg font-semibold text-gold-ink"
+              aria-hidden="true"
+            >
+              {step.number}
+            </span>
+            <div class="lg:mt-6">
+              <h3 class="font-sans text-base font-semibold text-carbon">
+                {step.title}
+              </h3>
+              <p class="mt-2 max-w-[30ch] text-sm text-muted-ink">
+                {step.description}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Container>
+</section>

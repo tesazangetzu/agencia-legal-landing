@@ -1,41 +1,49 @@
 ---
 import Container from "@/components/ui/Container.astro";
+import Icon from "@/components/ui/Icon.astro";
 import { navigation, site } from "@/data/site";
+import { whatsappUrl } from "@/lib/seo";
 
 const year = new Date().getFullYear();
-const base = Astro.url.pathname === "/" ? "" : "/";
-const navHref = (href: string) => (href.startsWith("#") ? `${base}${href}` : href);
+const isHome = Astro.url.pathname === "/";
+const navHref = (href: string) => (isHome ? href : `/${href}`);
+
+const areaLinks = [
+  { label: "Negociación de deudas", href: "#servicios" },
+  { label: "Derecho Civil", href: "#areas" },
+  { label: "Derecho de Familia", href: "#areas" },
+  { label: "Derecho Penal", href: "#areas" },
+];
+
+const linkClass =
+  "text-ivory/80 transition-colors duration-150 hover:text-gold-light focus-visible:outline-gold-light motion-reduce:transition-none";
 ---
 
-<footer class="bg-ink text-ivory">
+<footer class="border-t border-gold/15 bg-carbon text-ivory">
   <Container>
     <div class="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4 lg:py-20">
-      <div class="lg:col-span-1">
-        <p
-          class="font-display text-2xl font-semibold uppercase tracking-[0.08em]"
-        >
+      <div>
+        <p class="font-display text-2xl font-semibold tracking-[0.08em]">
           {site.name}
         </p>
-        <p class="mt-4 max-w-[28ch] text-sm leading-relaxed text-ivory/75">
-          {site.tagline}. {site.city}, {site.country}.
+        <p class="mt-1 text-[0.625rem] uppercase tracking-[0.2em] text-gold-light">
+          {site.descriptor}
         </p>
-        <div class="mt-6 h-px w-12 bg-brass" aria-hidden="true"></div>
+        <p class="mt-4 max-w-[30ch] text-sm leading-relaxed text-ivory/75">
+          {site.tagline}. {site.modality}.
+        </p>
+        <div class="mt-6 h-px w-12 bg-gold" aria-hidden="true"></div>
       </div>
 
       <nav aria-label="Secciones del sitio">
-        <h2
-          class="text-xs font-medium uppercase tracking-[0.18em] text-brass-light"
-        >
-          Secciones
+        <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-gold-light">
+          Navegación
         </h2>
         <ul class="mt-5 space-y-3 text-sm">
           {
             navigation.map((item) => (
               <li>
-                <a
-                  href={navHref(item.href)}
-                  class="text-ivory/80 transition-colors duration-150 hover:text-brass-light focus-visible:outline-brass-light motion-reduce:transition-none"
-                >
+                <a href={navHref(item.href)} class={linkClass}>
                   {item.label}
                 </a>
               </li>
@@ -44,69 +52,80 @@ const navHref = (href: string) => (href.startsWith("#") ? `${base}${href}` : hre
         </ul>
       </nav>
 
-      <nav aria-label="Información legal">
-        <h2
-          class="text-xs font-medium uppercase tracking-[0.18em] text-brass-light"
-        >
-          Legal
+      <nav aria-label="Áreas de especialización">
+        <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-gold-light">
+          Áreas
         </h2>
         <ul class="mt-5 space-y-3 text-sm">
-          <li>
-            <a
-              href="/aviso-legal"
-              class="text-ivory/80 transition-colors duration-150 hover:text-brass-light focus-visible:outline-brass-light motion-reduce:transition-none"
-            >
-              Aviso legal
-            </a>
-          </li>
-          <li>
-            <a
-              href="/privacidad"
-              class="text-ivory/80 transition-colors duration-150 hover:text-brass-light focus-visible:outline-brass-light motion-reduce:transition-none"
-            >
-              Política de privacidad
-            </a>
-          </li>
+          {
+            areaLinks.map((item) => (
+              <li>
+                <a href={navHref(item.href)} class={linkClass}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </nav>
 
       <div>
-        <h2
-          class="text-xs font-medium uppercase tracking-[0.18em] text-brass-light"
-        >
+        <h2 class="text-xs font-medium uppercase tracking-[0.18em] text-gold-light">
           Contacto
         </h2>
-        <address class="mt-5 space-y-3 text-sm not-italic text-ivory/80">
-          <p>
-            {site.address.street}<br />
-            {site.address.district}, {site.address.city}
-          </p>
-          <p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li>
             <a
-              href={site.phoneHref}
-              class="transition-colors duration-150 hover:text-brass-light focus-visible:outline-brass-light motion-reduce:transition-none"
-              >{site.phone}</a
+              href={whatsappUrl("general")}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={linkClass}
             >
-          </p>
-          <p>
-            <a
-              href={`mailto:${site.email}`}
-              class="transition-colors duration-150 hover:text-brass-light focus-visible:outline-brass-light motion-reduce:transition-none"
+              WhatsApp {site.whatsapp}
+              <span class="sr-only">(se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${site.email}`} class={linkClass}
               >{site.email}</a
             >
-          </p>
-        </address>
+          </li>
+          <li>
+            <span
+              class="inline-flex items-center gap-2 text-ivory/60"
+              aria-disabled="true"
+            >
+              <Icon name="facebook" class="h-4 w-4" />
+              Facebook — {site.social.facebook.name}
+              <span class="sr-only">(enlace aún no disponible)</span>
+            </span>
+          </li>
+        </ul>
+
+        <div class="mt-6 border-t border-ivory/10 pt-5">
+          <ul class="space-y-3 text-sm">
+            <li>
+              <a href="/aviso-legal" class={linkClass}>
+                Aviso legal
+                <span class="text-xs text-gold-light/70">(provisional)</span>
+              </a>
+            </li>
+            <li>
+              <a href="/privacidad" class={linkClass}>
+                Política de privacidad
+                <span class="text-xs text-gold-light/70">(provisional)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <div
       class="flex flex-col gap-3 border-t border-ivory/15 py-8 text-xs text-ivory/60 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p>© {year} {site.legalName}. Todos los derechos reservados.</p>
-      <p>
-        Sitio de demostración. Los textos legales requieren revisión antes de
-        publicar.
-      </p>
+      <p>© {year} {site.name}. Todos los derechos reservados.</p>
+      <p>Los textos legales requieren validación antes de publicar.</p>
     </div>
   </Container>
 </footer>
