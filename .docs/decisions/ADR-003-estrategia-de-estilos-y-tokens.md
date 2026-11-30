@@ -16,12 +16,12 @@ Adoptar **Tailwind CSS 4.3.x en modo CSS-first** con `@tailwindcss/vite`, y cent
 2. Todos los tokens de color, tipografía, radios, sombras y easing se declaran en `@theme`.
 3. **No se crea `tailwind.config.js` ni `postcss.config.js`.**
 4. Los componentes usan utilidades en el markup; `@apply` se reserva para patrones repetidos 3+ veces o estados complejos.
-5. Los valores hexadecimales solo existen en `global.css`. Los componentes consumen tokens (`bg-ink`, `text-brass-deep`, `font-display`).
+5. Los valores hexadecimales solo existen en `global.css`. Los componentes consumen tokens (`bg-carbon`, `text-gold-ink`, `font-display`).
 6. Las fuentes se self-hostean en `public/fonts/` con `@font-face` y `font-display: swap`.
 7. Se permite CSS específico dentro de `<style>` de un componente `.astro` cuando sea local; no se añaden hojas globales nuevas.
 8. Prohibidos `!important`, selectores por ID y anidamiento CSS profundo.
 
-Los tokens aprobados están en `architecture/styling.md` e incluyen la paleta marfil/tinta/latón y la pareja tipográfica Cormorant Garamond + Inter.
+Los tokens aprobados están en `architecture/styling.md` e incluyen la paleta carbón/marfil/dorado de Lex&B (ADR-006) y la pareja tipográfica Cormorant Garamond + Inter.
 
 ## Consecuencias
 

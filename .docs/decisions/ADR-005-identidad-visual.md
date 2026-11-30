@@ -1,7 +1,8 @@
 # ADR-005: Identidad visual editorial jurídica premium
 
-**Estado:** ACEPTADO
+**Estado:** SUPERSEDIDO por [ADR-006](ADR-006-identidad-visual-lexb.md)
 **Fecha:** 2026-11-19
+**Supersesión:** 2026-11-30 — el programador aprobó un rebrand completo a **Lex&B**. Esta identidad (Lex Aurea: tinta azul-noche + latón) queda como registro histórico y **no debe implementarse**. La identidad vigente es ADR-006.
 
 **Contexto:**
 El despacho no ha entregado un manual de marca definitivo. La landing necesita una dirección visual concreta para no caer en una plantilla genérica, y debe poder reemplazarse por la identidad real del cliente sin reescribir componentes.

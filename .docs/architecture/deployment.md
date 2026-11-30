@@ -1,7 +1,7 @@
-# Despliegue en Vercel
+# Despliegue en Vercel — Lex&B
 
-> **Referencia:** ADR-004 (decisión de despliegue)
-> **Última actualización:** 2026-11-19
+> **Referencia:** ADR-004 (decisión de despliegue), ADR-006 (identidad Lex&B)
+> **Última actualización:** 2026-11-30
 
 Esta guía documenta cómo se publica la landing en Vercel. **El despliegue no se ejecuta en la fase de scaffolding**; la configuración descrita la implementa el Executor y la ejecuta el programador.
 
@@ -9,8 +9,10 @@ Esta guía documenta cómo se publica la landing en Vercel. **El despliegue no s
 
 ```
 GitHub (rama main)  →  Vercel Build (Astro, output estático)  →  CDN de Vercel
-                                                              →  Dominio del despacho
+                                                              →  Dominio del estudio (pendiente)
 ```
+
+> **Dominio placeholder:** mientras el cliente no confirme el dominio real, `astro.config.mjs` (`site`), `src/data/site.ts` (`url`), `public/robots.txt` y los ejemplos de canonical usan **`https://lexb.example`** (TLD reservado, no productivo). Reemplazarlo antes del primer deploy de producción.
 
 - Un único proyecto de Vercel conectado a este repositorio.
 - No hay backend, funciones serverless, base de datos ni variables secretas.
@@ -41,7 +43,7 @@ GitHub (rama main)  →  Vercel Build (Astro, output estático)  →  CDN de Ver
 |----------|---------|-----|
 | — | — | — |
 
-- La URL canónica se define en `astro.config.mjs` (`site`) y en `src/data/site.ts`; no dependen de variables de Vercel.
+- La URL canónica se define en `astro.config.mjs` (`site`) y en `src/data/site.ts`; no dependen de variables de Vercel. Hoy contienen el placeholder `https://lexb.example`.
 - No se usa `PUBLIC_*` en el MVP. Si en el futuro se añade captación real, las claves sensibles irán en Vercel como *Environment Variables* y **nunca** en el repositorio.
 - Cambiar una variable de entorno requiere **rebuild**, no solo redeploy.
 
@@ -67,7 +69,7 @@ GitHub (rama main)  →  Vercel Build (Astro, output estático)  →  CDN de Ver
    - `CNAME` para `www` → `cname.vercel-dns.com`.
 3. Vercel emite y renueva el certificado TLS automáticamente.
 4. Redirigir `www` al apex (o viceversa) con una regla de dominio en Vercel.
-5. Actualizar `site` en `astro.config.mjs` y `url` en `site.ts` al dominio definitivo **antes** del primer deploy de producción, para que canonical, sitemap y Open Graph sean correctos.
+5. Actualizar `site` en `astro.config.mjs` y `url` en `site.ts` al dominio definitivo **antes** del primer deploy de producción, para que canonical, sitemap y Open Graph sean correctos. Reemplazar el placeholder `https://lexb.example`.
 
 ## Cabeceras y caché
 
@@ -123,7 +125,7 @@ Vercel aplica caché de CDN por defecto a los assets con hash. Se recomienda un 
 | Build falla `npm ci` | Lockfile ausente o desincronizado | Commitear `package-lock.json`; no usar `npm install` en CI |
 | Build falla por Node | Versión distinta a la local | Fijar `engines.node` y Node 22.x en Vercel |
 | CSS sin estilos | Falta `@tailwindcss/vite` o el `@import` | Revisar `astro.config.mjs` y `global.css` |
-| Sitemap con `localhost` | `site` sin configurar | Definir `site` en `astro.config.mjs` |
+| Sitemap con `localhost` o `.example` | `site` sin configurar o placeholder sin reemplazar | Definir `site` real en `astro.config.mjs` |
 | OG image rota | Ruta relativa o archivo ausente | Usar URL absoluta; verificar `public/og-image.png` |
 | Preview indexado | Indexación accidental | Mantener `noindex` de Vercel en previews |
 | 404 en rutas legales | `cleanUrls`/archivos mal nombrados | Verificar `src/pages/*.astro` y la configuración |

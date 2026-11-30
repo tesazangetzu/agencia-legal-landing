@@ -1,9 +1,9 @@
-# SEO y rendimiento
+# SEO y rendimiento — Lex&B
 
-> **Referencias:** ADR-001 (stack estático), ADR-004 (Vercel)
-> **Última actualización:** 2026-11-19
+> **Referencias:** ADR-001 (stack estático), ADR-004 (Vercel), ADR-006 (identidad Lex&B)
+> **Última actualización:** 2026-11-30
 
-Una landing legal compite por confianza y por posiciones locales. La estrategia es SEO técnico impecable, contenido claro y un rendimiento que no dependa de JavaScript.
+Una landing legal compite por confianza y por posiciones en búsqueda. La estrategia es SEO técnico impecable, contenido claro y veraz, y un rendimiento que no dependa de JavaScript.
 
 ## Principios
 
@@ -11,22 +11,35 @@ Una landing legal compite por confianza y por posiciones locales. La estrategia 
 2. **Metadatos centralizados.** `BaseLayout.astro` recibe `title`, `description`, `canonical` y `ogImage`; los valores base salen de `src/data/site.ts` y `src/lib/seo.ts`.
 3. **Sin terceros en el camino crítico.** Sin Google Fonts, sin analítica, sin píxeles, sin embeds.
 4. **Imágenes con dimensiones explícitas.** Cero CLS por imágenes.
+5. **Veracidad.** No se emite JSON-LD ni metadatos con datos no confirmados (dirección, horarios, reseñas, RUC).
+
+### Dominio placeholder
+
+El dominio real no está confirmado. Hasta que el cliente lo defina, se usa **`https://lexb.example`** como placeholder documentado en:
+
+- `astro.config.mjs` → `site`
+- `src/data/site.ts` → `url`
+- `public/robots.txt` → línea `Sitemap:`
+- Cualquier ejemplo de canonical/OG en esta documentación
+
+> `lexb.example` usa el TLD reservado `.example`; no es un dominio productivo. **Debe reemplazarse antes del primer deploy de producción** para que canonical, sitemap y Open Graph sean correctos. Ver `deployment.md`.
 
 ## Metadatos por página
 
 | Página | `<title>` | `description` |
 |--------|-----------|---------------|
-| `/` | `Lex Aurea | Abogados en [ciudad] — Asesoría legal` | `Asesoría legal en derecho corporativo, civil y laboral. Conoce al equipo y agenda una consulta con Lex Aurea.` |
-| `/aviso-legal` | `Aviso legal | Lex Aurea` | `Información legal sobre el titular del sitio, condiciones de uso y responsabilidad.` |
-| `/privacidad` | `Política de privacidad | Lex Aurea` | `Cómo trata Lex Aurea los datos de contacto recibidos a través de este sitio.` |
-| `/404` | `Página no encontrada | Lex Aurea` | `La página solicitada no existe o fue movida.` |
+| `/` | `Lex&B | Estudio Jurídico — Asesoría legal para personas y empresas` | `Estudio jurídico en Perú. Asesoría en negociación de deudas, derecho civil, familia y penal, con atención personalizada y remota.` |
+| `/aviso-legal` | `Aviso legal | Lex&B` | `Información legal provisional sobre el titular del sitio, condiciones de uso y responsabilidad.` |
+| `/privacidad` | `Política de privacidad | Lex&B` | `Cómo trata Lex&B la información de contacto recibida a través de este sitio.` |
+| `/404` | `Página no encontrada | Lex&B` | `La página solicitada no existe o fue movida.` |
 
 Reglas:
 
 - Títulos de 50–60 caracteres; descripciones de 140–160.
 - No duplicar `title` ni `description` entre rutas.
-- La marca y la ciudad se interpolan desde `site.ts`; no se hardcodean en cada página.
-- El `title` del home debe contener la marca y la categoría (`Abogados`), no solo el eslogan.
+- La marca y el descriptor se interpolan desde `site.ts`; no se hardcodean en cada página.
+- El `title` del home debe contener la marca y la categoría (`Estudio Jurídico`), no solo el eslogan.
+- No se incluye ciudad ni cobertura geográfica específica: no están confirmadas. `areaServed` se limita a `PE` por ser un estudio jurídico peruano (brief).
 
 ## `<head>` obligatorio
 
@@ -47,7 +60,7 @@ Reglas:
 <meta property="og:image" content={absoluteOgImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="…" />
+<meta property="og:image:alt" content="Lex&B — Estudio Jurídico" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
@@ -56,37 +69,33 @@ Reglas:
 ```
 
 - `canonical` siempre absoluta, construida con `Astro.site`.
-- `og:image` en `public/og-image.png` (1200×630, < 300 KB). Debe existir antes del deploy; si falta, el build no falla pero el SEO social queda incompleto.
-- `theme-color` = `#0F1B2D`.
+- `og:image` en `public/og-image.png` (1200×630, < 300 KB), con la identidad Lex&B (carbón/marfil/dorado). Debe existir antes del deploy; si falta, el build no falla pero el SEO social queda incompleto.
+- `theme-color` = `#171717` (negro carbón).
 - No se incluye `meta keywords`.
 
 ## Datos estructurados (JSON-LD)
 
-En el home se emite un bloque `LegalService`:
+En el home se emite un bloque `LegalService` **solo con datos confirmados**:
 
 ```json
 {
   "@context": "https://schema.org",
   "@type": "LegalService",
-  "name": "Lex Aurea",
-  "url": "https://lexaurea.example",
-  "description": "…",
-  "telephone": "+51 999 999 999",
-  "email": "contacto@lexaurea.example",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "…",
-    "addressLocality": "…",
-    "addressCountry": "PE"
-  },
+  "name": "Lex&B",
+  "url": "https://lexb.example",
+  "description": "Estudio jurídico en Perú. Asesoría en negociación de deudas, derecho civil, familia y penal, con atención personalizada y remota.",
+  "telephone": "+51 968 366 603",
+  "email": "lexb331@gmail.com",
   "areaServed": "PE",
-  "priceRange": "$$",
-  "openingHours": "Mo-Fr 09:00-18:00"
+  "sameAs": []
 }
 ```
 
+Reglas:
+
+- **No** se declaran `address`, `openingHours`, `priceRange`, `aggregateRating` ni reseñas: no están confirmados. Inventarlos sería marcado engañoso.
+- `sameAs` permanece vacío mientras no exista URL de Facebook confirmada; cuando se confirme, se añade. No se inventan perfiles.
 - Se genera desde `site.ts` para no desincronizarse.
-- No se declaran reseñas ni `aggregateRating` si los testimonios son de ejemplo. Hacerlo sería marcado engañoso.
 - Las páginas legales no necesitan JSON-LD propio.
 
 ## Sitemap y robots
@@ -100,10 +109,10 @@ User-agent: *
 Allow: /
 Disallow: /404
 
-Sitemap: https://lexaurea.example/sitemap-index.xml
+Sitemap: https://lexb.example/sitemap-index.xml
 ```
 
-- Las páginas legales se indexan. `/404` no.
+- Las páginas legales se indexan (provisionales). `/404` no.
 - No se usa `noindex` en producción. Los Preview Deployments deben protegerse de la indexación con `X-Robots-Tag: noindex` o con la protección de deployments de Vercel; verificarlo antes de compartir un preview.
 
 ## Rendimiento: presupuesto
@@ -114,7 +123,7 @@ Sitemap: https://lexaurea.example/sitemap-index.xml
 | CSS total | < 40 KB | `dist/_astro/*.css` |
 | HTML del home | < 60 KB | `dist/index.html` |
 | Fuentes | ≤ 3 archivos, < 180 KB total | `public/fonts/` |
-| Imagen del hero | < 180 KB | WebP/AVIF |
+| Imagen del hero | < 200 KB | WebP/AVIF |
 | Peso total de carga inicial | < 800 KB | DevTools Network |
 | Requests iniciales | < 20 | DevTools |
 
@@ -134,36 +143,39 @@ El presupuesto se verifica en el build local antes de cada entrega. Si una funci
 ## Reglas de imágenes
 
 - Formato preferido: **AVIF**, fallback **WebP**. Nada de PNG/JPG para fotos.
-- El hero usa `<Image>` de Astro con `priority`, `widths` y `sizes`; `loading="eager"` y `fetchpriority="high"`.
+- El hero usa `<Image>` de Astro o `<img>` con `srcset`, `widths`/`sizes`; `loading="eager"` y `fetchpriority="high"`.
 - Imágenes bajo el fold: `loading="lazy"` y `decoding="async"`.
 - Siempre `width` y `height` (o `aspect-ratio`) para reservar espacio.
-- Fotos de equipo: 4:5, máximo 640 px de ancho servido.
+- Imágenes de apoyo (presentación, deudas): máximo 1200 px de ancho servido; ilustraciones/arquitectura en 3:2 o 4:5 según composición.
 - Logos e iconos: SVG inline cuando sean simples; sin fuentes de iconos.
 - Texto alternativo descriptivo en imágenes con contenido; vacío (`alt=""`) en decorativas.
+- Evitar imágenes con balanzas, martillos, columnas griegas o stock evidente.
 
 ## Reglas de fuentes
 
 - `@font-face` con `font-display: swap`.
 - `preload` únicamente de la fuente del H1 (Cormorant 600) y de la variable de Inter si se confirma su uso above-the-fold.
-- Subset latin; sin pesos no usados.
+- Subset latin; sin pesos no usados (Cormorant 600/700, Inter variable).
 - Prohibido cargar desde `fonts.googleapis.com` o `fonts.gstatic.com`.
 
 ## Reglas de JavaScript
 
 - Cero islas por defecto.
-- El menú móvil se resuelve con `<details>` o un checkbox + CSS; si se usa JS, debe ser inline y < 1 KB.
-- La FAQ usa `<details>/<summary>` nativos.
-- El formulario no envía datos; no requiere JS para mostrarse. Si se añade feedback visual, debe funcionar sin JS y mejorar con él.
+- El menú móvil se resuelve con `<details>` o un toggle accesible; si se usa JS, debe ser inline y < 1 KB.
+- El cambio de estado del navbar al hacer scroll y la aparición progresiva usan `IntersectionObserver`/scroll listener con `prefers-reduced-motion`.
+- El formulario no envía datos; no requiere JS para mostrarse. Si se añade feedback visual (p. ej. aviso de maqueta), debe funcionar sin JS y mejorar con él.
 - No se instala ninguna librería de animación, carrusel o UI.
+- El botón flotante de WhatsApp es un enlace, no un widget de terceros.
 
 ## Accesibilidad como SEO
 
 - Un solo `<h1>` por página (el del hero).
-- Jerarquía de encabezados sin saltos (`h2` por sección, `h3` por tarjeta).
+- Jerarquía de encabezados sin saltos (`h2` por sección, `h3` por tarjeta/paso).
 - Landmarks: `<header>`, `<nav>`, `<main>`, `<footer>`.
 - Enlaces con texto descriptivo; prohibido "clic aquí".
 - `lang="es"` en `<html>`.
 - Skip link al inicio del `<body>`.
+- `aria-label` en el botón flotante de WhatsApp y en el toggle del menú móvil.
 
 ## Verificación antes de entregar
 
@@ -176,8 +188,9 @@ Checklist:
 
 - [ ] `dist/index.html` contiene un solo `h1`, `title` y `description` únicos.
 - [ ] `sitemap-index.xml` existe y contiene `/`, `/aviso-legal`, `/privacidad`.
-- [ ] `robots.txt` apunta al sitemap absoluto.
+- [ ] `robots.txt` apunta al sitemap absoluto (dominio placeholder documentado).
 - [ ] No hay requests a dominios de terceros.
 - [ ] Las imágenes tienen dimensiones y formato moderno.
+- [ ] JSON-LD sin dirección, horarios, reseñas ni datos inventados.
 - [ ] Lighthouse móvil cumple los umbrales.
 - [ ] El formulario muestra el aviso de maqueta y no realiza peticiones de red.
