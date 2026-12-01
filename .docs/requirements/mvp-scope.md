@@ -1,7 +1,7 @@
 # MVP Scope — Landing Lex&B v2.0
 
-> **Referencias:** ADR-001, ADR-002, ADR-003, ADR-004, ADR-006
-> **Última actualización:** 2026-11-30
+> **Referencias:** ADR-001, ADR-002, ADR-003, ADR-004, ADR-006, ADR-007
+> **Última actualización:** 2026-12-01
 > **Sustituye:** alcance v1.0 (Lex Aurea), 2026-11-19
 
 ## Filosofía del MVP
@@ -40,8 +40,8 @@ La landing se entrega con el contenido confirmado en el brief vinculante. **No s
 
 **Contenido requerido:**
 
-- Logotipo tipográfico **Lex&B** (provisional, fácil de reemplazar).
-- Descriptor pequeño: **ESTUDIO JURÍDICO**.
+- Logotipo real **Lex&B** (`/images/logo-without-bg.png`, PNG 624×245 con transparencia; incluye monograma, wordmark y descriptor).
+- Descriptor **ESTUDIO JURÍDICO** incluido en el logotipo; no duplicarlo como texto si ya aparece en la imagen.
 - Enlaces: Inicio, Nosotros, Servicios, Contacto.
 - Botón destacado: **"Solicitar asesoría"** (→ `#contacto` o WhatsApp).
 - Transparente sobre el hero; sólida al desplazarse.
@@ -54,7 +54,7 @@ La landing se entrega con el contenido confirmado en el brief vinculante. **No s
 - [ ] AC-NAV-03: Sobre el hero el header es transparente y cambia a fondo sólido al hacer scroll.
 - [ ] AC-NAV-04: El menú móvil abre y cierra con JS < 1 KB, anuncia `aria-expanded` y se opera por teclado.
 - [ ] AC-NAV-05: El foco es visible en cada enlace y en el botón del menú.
-- [ ] AC-NAV-06: El logotipo es texto/SVG y no depende de un raster; reemplazable sin alterar el layout.
+- [ ] AC-NAV-06: El logotipo usa el PNG real con transparencia (`/images/logo-without-bg.png`), con `width`/`height` o `aspect-ratio` explícitos, proporción preservada, `alt` descriptivo («Lex&B — Estudio Jurídico»), sin CLS y reemplazable desde `public/images/` sin alterar el layout.
 - [ ] AC-NAV-07: El CTA conduce a `#contacto` sin quedar cubierto por el header.
 
 ---

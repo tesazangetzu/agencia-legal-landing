@@ -1,7 +1,7 @@
 # SEO y rendimiento — Lex&B
 
-> **Referencias:** ADR-001 (stack estático), ADR-004 (Vercel), ADR-006 (identidad Lex&B)
-> **Última actualización:** 2026-11-30
+> **Referencias:** ADR-001 (stack estático), ADR-004 (Vercel), ADR-006 (identidad Lex&B), ADR-007 (logo y favicons)
+> **Última actualización:** 2026-12-01
 
 Una landing legal compite por confianza y por posiciones en búsqueda. La estrategia es SEO técnico impecable, contenido claro y veraz, y un rendimiento que no dependa de JavaScript.
 
@@ -72,6 +72,22 @@ Reglas:
 - `og:image` en `public/og-image.png` (1200×630, < 300 KB), con la identidad Lex&B (carbón/marfil/dorado). Debe existir antes del deploy; si falta, el build no falla pero el SEO social queda incompleto.
 - `theme-color` = `#171717` (negro carbón).
 - No se incluye `meta keywords`.
+
+### Favicons y site.webmanifest
+
+El set de iconos entregado vive en `public/` (ver ADR-007) y se referencia desde `<head>`:
+
+```html
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+```
+
+- `site.webmanifest` declara los iconos `android-chrome-192x192.png` y `android-chrome-512x512.png`. Sus campos de marca ya están completos (2026-12-01): `name: "Lex&B — Estudio Jurídico"`, `short_name: "Lex&B"`, `start_url: "/"` y `theme_color`/`background_color: "#171717"`; es contenido existente, no un cambio de presupuesto.
+- `favicon.svg` no existe; no debe referenciarse.
+- Los favicons complementan, no sustituyen, al `og:image` (`public/og-image.png`, 1200×630).
 
 ## Datos estructurados (JSON-LD)
 
@@ -147,7 +163,7 @@ El presupuesto se verifica en el build local antes de cada entrega. Si una funci
 - Imágenes bajo el fold: `loading="lazy"` y `decoding="async"`.
 - Siempre `width` y `height` (o `aspect-ratio`) para reservar espacio.
 - Imágenes de apoyo (presentación, deudas): máximo 1200 px de ancho servido; ilustraciones/arquitectura en 3:2 o 4:5 según composición.
-- Logos e iconos: SVG inline cuando sean simples; sin fuentes de iconos.
+- Logos e iconos: el logo real es PNG (`/images/logo-without-bg.png`) con dimensiones explícitas y transparencia; los iconos funcionales son SVG inline cuando sean simples; sin fuentes de iconos.
 - Texto alternativo descriptivo en imágenes con contenido; vacío (`alt=""`) en decorativas.
 - Evitar imágenes con balanzas, martillos, columnas griegas o stock evidente.
 

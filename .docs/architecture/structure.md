@@ -1,9 +1,9 @@
 # Estructura del proyecto — Lex&B
 
-> **Referencias:** ADR-001 (stack), ADR-002 (landing estática), ADR-003 (estilos), ADR-006 (identidad Lex&B)
-> **Última actualización:** 2026-11-30
+> **Referencias:** ADR-001 (stack), ADR-002 (landing estática), ADR-003 (estilos), ADR-006 (identidad Lex&B), ADR-007 (logo definitivo y favicons)
+> **Última actualización:** 2026-12-01
 
-Este documento define el árbol de carpetas **objetivo** del proyecto y la responsabilidad de cada directorio. El código actual en `src/` todavía corresponde a la identidad "Lex Aurea"; el Executor debe migrarlo a la estructura y componentes descritos aquí sin romper el stack ni la configuración.
+Este documento define el árbol de carpetas **objetivo** del proyecto y la responsabilidad de cada directorio. El código en `src/` ya corresponde a la identidad **Lex&B** y sigue la estructura y componentes descritos aquí sin romper el stack ni la configuración.
 
 ## Árbol objetivo
 
@@ -39,9 +39,13 @@ agencia-legal-landing/
 │   ├── opencode.json
 │   └── .gitignore
 ├── public/
-│   ├── favicon.svg
-│   ├── favicon.ico
-│   ├── apple-touch-icon.png
+│   ├── favicon.ico                 # Multi-resolución 16x16 + 32x32
+│   ├── favicon-16x16.png
+│   ├── favicon-32x32.png
+│   ├── apple-touch-icon.png        # 180×180
+│   ├── android-chrome-192x192.png
+│   ├── android-chrome-512x512.png
+│   ├── site.webmanifest            # Manifest PWA (nombre, colores y start_url completos)
 │   ├── og-image.png                # 1200×630, identidad Lex&B
 │   ├── robots.txt                  # Allow / + referencia al sitemap (dominio placeholder)
 │   ├── fonts/                      # Fuentes self-hosted (woff2)
@@ -49,6 +53,8 @@ agencia-legal-landing/
 │   │   ├── cormorant-garamond-latin-700.woff2
 │   │   └── inter-latin-variable.woff2
 │   └── images/
+│       ├── logo-without-bg.png     # Logo real definitivo, 624×245, PNG con transparencia
+│       ├── logo.png                # Mismo logo con fondo (usos alternativos)
 │       ├── hero-arquitectura.webp  # Hero: arquitectura/corporativo, iluminación cinematográfica
 │       ├── presentacion.webp       # Presentación: apoyo editorial
 │       └── deudas.webp             # Sección destacada: concepto/imagen sobria
@@ -134,7 +140,7 @@ agencia-legal-landing/
 |------|-----------------|--------|
 | `.docs/` | Fuente de verdad técnica. | Solo el Architect escribe. Todo cambio se registra en `changelog/`. |
 | `.opencode/` | Infraestructura de agentes. | Copia verbatim desde trimflow; no se edita salvo decisión explícita. |
-| `public/` | Assets servidos tal cual, sin procesamiento. | Nombres en kebab-case; imágenes en WebP/AVIF; nada de JS. |
+| `public/` | Assets servidos tal cual, sin procesamiento. | Nombres en kebab-case; imágenes en WebP/AVIF (salvo logo y favicons, que usan PNG/ICO); nada de JS. |
 | `public/fonts/` | Fuentes woff2 para `@font-face`. | Solo pesos usados; `font-display: swap`; subset latin. |
 | `src/components/layout/` | Piezas persistentes: header, footer, skip link, WhatsApp flotante. | Sin lógica de negocio; reciben datos por props. |
 | `src/components/sections/` | Una sección A–J por archivo. | Composición de UI + datos importados de `src/data/`. |
@@ -268,7 +274,7 @@ export const navigation = [
 - Si no hay imágenes adecuadas, se crean composiciones abstractas con CSS y formas geométricas; no se bloquea la entrega por falta de fotografía.
 - Formatos: AVIF preferido, WebP de fallback. Todas con `width`/`height` o `aspect-ratio`, `alt` descriptivo (o `alt=""` si son decorativas).
 - Iconografía: Lucide (o equivalente) inline como SVG; sin fuente de iconos ni librería pesada.
-- Logo: wordmark tipográfico **Lex&B** (provisional) en SVG/texto; monograma opcional para favicon. Reemplazable por el archivo original del cliente sin tocar el layout.
+- Logo: **logo real definitivo del cliente** en `/images/logo-without-bg.png` (PNG 624×245 con transparencia; monograma + wordmark «Lex&B» + descriptor «ESTUDIO JURÍDICO»). Se usa en header y footer con `width`/`height` o `aspect-ratio` explícitos para preservar la proporción (≈2.55:1) y evitar CLS; `alt="Lex&B — Estudio Jurídico"`. `/images/logo.png` es la misma pieza con fondo, para usos donde la transparencia no funcione. Fallback si la imagen no carga: mostrar el wordmark textual «Lex&B» desde `site.name` (sin inventar un SVG nuevo). Reemplazable desde `public/images/` sin tocar el layout (ver ADR-007).
 
 ## Reglas de renderizado
 

@@ -18,16 +18,16 @@ const navHref = (href: string) => (isHome ? href : `/${href}`);
     <div class="flex h-20 items-center justify-between gap-4">
       <a
         href={navHref("#inicio")}
-        class="inline-flex min-h-11 flex-col justify-center rounded-sm focus-visible:outline-gold-light"
+        class="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-gold-light"
       >
-        <span
-          class="font-display text-2xl font-semibold tracking-[0.08em] text-ivory"
-          >{site.name}</span
-        >
-        <span
-          class="text-[0.625rem] uppercase tracking-[0.2em] text-gold-light"
-          >{site.descriptor}</span
-        >
+        <img
+          src={site.logo.src}
+          alt={site.logo.alt}
+          width={site.logo.width}
+          height={site.logo.height}
+          class="h-10 w-auto object-contain sm:h-11 lg:h-12"
+          decoding="async"
+        />
       </a>
 
       <nav aria-label="Navegación principal" class="hidden lg:block">

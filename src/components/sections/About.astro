@@ -1,5 +1,6 @@
 ---
 import Container from "@/components/ui/Container.astro";
+import { site } from "@/data/site";
 ---
 
 <section
@@ -37,9 +38,19 @@ import Container from "@/components/ui/Container.astro";
           <div class="absolute inset-10 bg-carbon/95"></div>
           <div class="absolute inset-14 border border-gold/30"></div>
           <span
-            class="absolute inset-0 flex items-center justify-center font-display text-5xl font-semibold tracking-[0.06em] text-gold-light"
-            >Lex&amp;B</span
+            class="absolute inset-0 flex items-center justify-center"
+            aria-hidden="true"
           >
+            <img
+              src={site.logo.src}
+              alt=""
+              width={site.logo.width}
+              height={site.logo.height}
+              class="h-auto w-auto max-w-[55%] object-contain sm:max-w-[45%]"
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
           <span class="absolute bottom-6 left-6 h-px w-16 bg-gold"></span>
           <span class="absolute bottom-6 left-6 h-16 w-px bg-gold/40"></span>
         </div>
