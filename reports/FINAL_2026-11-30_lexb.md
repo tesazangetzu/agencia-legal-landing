@@ -4,7 +4,7 @@
 > **Generado:** 2026-11-30
 > **Proyecto:** agencia-legal-landing
 > **Stack:** Astro 7.4.x (salida estática) · Tailwind CSS 4.3.x (`@tailwindcss/vite`) · TypeScript strict · Node.js 22 LTS objetivo · Vercel
-> **Iteraciones realizadas:** 2 de 3 (iteración 2 correctiva)
+> **Iteraciones realizadas:** 3 de 3 (iteración 2 correctiva + iteración 3 de ajustes post-PR)
 > **Veredicto final:** APROBADO (sin fallas ALTA/CRÍTICAS)
 
 ---
@@ -36,8 +36,18 @@ Rebrand completo de la landing existente ("Lex Aurea") a **Lex&B — Estudio Jur
 |-----------|----------------------|----------------------------------|
 | 1 | APROBADO CON OBSERVACIONES | — (sin ALTA/CRÍTICAS; 2 MEDIA y 3 BAJA no bloqueantes) |
 | 2 (correctiva) | APROBADO | Corrección voluntaria de las 2 MEDIA: F1 (metadato de privacidad) y F3 (foco del botón flotante). Sin regresiones. |
+| 3 (ajustes post-PR) | APROBADO | Solicitud del programador: quitar el texto "LA / LEX AUREA" de la imagen del hero, retirar los números de Diferencial y revisar ortografía/alineación/espacios. 0 hallazgos. |
 
-La iteración 2 fue una pasada correctiva solicitada por el programador para cerrar las dos observaciones MEDIA antes de la presentación. Las 3 BAJA quedan documentadas como deuda técnica.
+La iteración 2 fue una pasada correctiva solicitada por el programador para cerrar las dos observaciones MEDIA antes de la presentación. La iteración 3 aplicó ajustes visuales y de contenido sobre `develop` después de abrir el PR #1; el push actualiza automáticamente el PR. Las 3 observaciones BAJA restantes quedan documentadas como deuda técnica.
+
+---
+
+## Ajustes post-PR (iteración 3)
+
+- **Imagen del hero:** se eliminó el wordmark incrustado "LA / LEX AUREA" de `public/images/hero-arquitectura.webp` mediante clonado con borde difuminado. Verificación: 0 píxeles oscuros en la zona del texto (x=125–345, y=170–375), imagen 1600×1200 WebP.
+- **Diferencial:** se retiraron los números 01/02/03; se conservaron títulos, descripciones, iconos y detalles dorados. Se eliminó el campo `number` del tipo `Differentiator` y de sus datos. Metodología conserva 01–04.
+- **Ortografía/alineación/espacios:** copy revisado contra el brief; se corrigieron espacios en el formulario y el footer. Playwright 360–1440: 0 overflow, 0 errores de consola, tarjetas de áreas de igual altura y "Conocer servicio" al pie.
+- **Auditoría:** APROBADO, 0 hallazgos (commit `222d469`).
 
 ---
 
@@ -221,7 +231,7 @@ Conservar `/aviso-legal` y `/privacidad`, adaptarlas a Lex&B y marcarlas como pe
 | Build y type-check | Cumplido | `npm run build`: 4 páginas, 0 errores; `astro check`: 0/0/0 |
 | `.docs` actualizado | Cumplido | ADR-006 + PROJECT/requirements/arquitectura/changelog |
 | Sin datos inventados | Cumplido | Greps de RUC, dirección, horarios, equipo, testimonios: 0 |
-| Commit + push a develop | Cumplido | Commits `aaea2dd`, `e510083`, `b1df0e1`, `b5ad70e`, `d3abd20` + push |
+| Commit + push a develop | Cumplido | Commits `aaea2dd`, `e510083`, `b1df0e1`, `b5ad70e`, `d3abd20`, `222d469` + push |
 
 ---
 
@@ -258,4 +268,5 @@ Conservar `/aviso-legal` y `/privacidad`, adaptarlas a Lex&B y marcarlas como pe
 | Plan | `reports/2026-11-30_lexb-plan.md` |
 | 1 (ejecución + auditoría) | `reports/2026-11-30_lexb-iter1.md` |
 | 2 (corrección + auditoría) | `reports/2026-11-30_lexb-iter2.md` |
+| 3 (ajustes post-PR + auditoría) | `reports/2026-12-01_lexb-ajustes.md` |
 | Final | `reports/FINAL_2026-11-30_lexb.md` |
