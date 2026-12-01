@@ -4,8 +4,8 @@
 > **Generado:** 2026-11-30
 > **Proyecto:** agencia-legal-landing
 > **Stack:** Astro 7.4.x (salida estática) · Tailwind CSS 4.3.x (`@tailwindcss/vite`) · TypeScript strict · Node.js 22 LTS objetivo · Vercel
-> **Iteraciones realizadas:** 1 de 3
-> **Veredicto final:** APROBADO CON OBSERVACIONES (sin fallas ALTA/CRÍTICAS)
+> **Iteraciones realizadas:** 2 de 3 (iteración 2 correctiva)
+> **Veredicto final:** APROBADO (sin fallas ALTA/CRÍTICAS)
 
 ---
 
@@ -35,8 +35,9 @@ Rebrand completo de la landing existente ("Lex Aurea") a **Lex&B — Estudio Jur
 | Iteración | Veredicto del Auditor | Fallas que motivaron reiteración |
 |-----------|----------------------|----------------------------------|
 | 1 | APROBADO CON OBSERVACIONES | — (sin ALTA/CRÍTICAS; 2 MEDIA y 3 BAJA no bloqueantes) |
+| 2 (correctiva) | APROBADO | Corrección voluntaria de las 2 MEDIA: F1 (metadato de privacidad) y F3 (foco del botón flotante). Sin regresiones. |
 
-No se requirió una segunda iteración.
+La iteración 2 fue una pasada correctiva solicitada por el programador para cerrar las dos observaciones MEDIA antes de la presentación. Las 3 BAJA quedan documentadas como deuda técnica.
 
 ---
 
@@ -213,13 +214,14 @@ Conservar `/aviso-legal` y `/privacidad`, adaptarlas a Lex&B y marcarlas como pe
 | Formulario maqueta | Cumplido | Sin `action`, `type="button"`, 0 requests, 0 storage, aviso de datos sensibles |
 | Responsive 360–1440 | Cumplido | Playwright: 0 overflow en 360/390/768/1024/1440 |
 | Navbar transparente→sólida | Cumplido | `data-state=top` → `scrolled`; menú móvil `aria-expanded` + Escape |
-| Accesibilidad AA | Cumplido con observación | Un H1, landmarks, labels, foco; ratios AA salvo foco flotante en claro (F3) |
+| Accesibilidad AA | Cumplido | Un H1, landmarks, labels, foco; anillo doble del botón flotante con contraste ≥3:1 sobre claro y oscuro (F3 resuelto) |
+| Marca centralizada (TR-09) | Cumplido | `description` de `/privacidad` interpola `site.name`; sin literales de marca en metadatos (F1 resuelto) |
 | `prefers-reduced-motion` | Cumplido | Reveal desactivado; contenido visible sin JS |
 | SEO base | Cumplido | Title/description, canonical, OG, JSON-LD, sitemap sin `/404`, robots, favicon |
 | Build y type-check | Cumplido | `npm run build`: 4 páginas, 0 errores; `astro check`: 0/0/0 |
 | `.docs` actualizado | Cumplido | ADR-006 + PROJECT/requirements/arquitectura/changelog |
 | Sin datos inventados | Cumplido | Greps de RUC, dirección, horarios, equipo, testimonios: 0 |
-| Commit + push a develop | Cumplido | Commits `aaea2dd`, `e510083`, `b1df0e1` + push |
+| Commit + push a develop | Cumplido | Commits `aaea2dd`, `e510083`, `b1df0e1`, `b5ad70e`, `d3abd20` + push |
 
 ---
 
@@ -227,14 +229,12 @@ Conservar `/aviso-legal` y `/privacidad`, adaptarlas a Lex&B y marcarlas como pe
 
 | # | Descripción | Severidad | Archivos afectados | Urgencia |
 |---|-------------|-----------|-------------------|----------|
-| 1 | `description` de `/privacidad` usa `"Lex&B"` literal en vez de `site.name`; incumple TR-09 (metadatos centralizados) | MEDIA | `src/pages/privacidad.astro:10` | Corregir antes de producción |
-| 2 | Anillo de foco del botón flotante WhatsApp (`gold-light`) sobre fondos claros ≈1.5:1; bajo 3:1 | MEDIA | `src/components/layout/WhatsAppFloat.astro:10` | Corregir antes de producción |
-| 3 | `themeColor: "#171717"` es un hex fuera de `global.css`; `styling.md` dice "ningún hex fuera", pero `PROJECT.md`/plan lo exigen | BAJA | `src/data/site.ts:18`, `.docs/architecture/styling.md` | Documentar excepción o derivar token |
-| 4 | Sitemap con barra final vs canonical sin barra y `vercel.json` `trailingSlash:false` | BAJA | `astro.config.mjs`, `vercel.json` | Alinear antes de deploy |
-| 5 | `engines.node` `>=22.23.4` no fija `<23` como recomienda `deployment.md` | BAJA | `package.json` | Fijar `>=22 <23` |
-| 6 | Dominio real, URL de Facebook, logo original, validación legal y fotografía definitiva | Pendiente externo | `site.ts`, `public/`, páginas legales | Antes de producción |
+| 1 | `themeColor: "#171717"` es un hex fuera de `global.css`; `styling.md` dice "ningún hex fuera", pero `PROJECT.md`/plan lo exigen | BAJA | `src/data/site.ts:18`, `.docs/architecture/styling.md` | Documentar excepción o derivar token |
+| 2 | Sitemap con barra final vs canonical sin barra y `vercel.json` `trailingSlash:false` | BAJA | `astro.config.mjs`, `vercel.json` | Alinear antes de deploy |
+| 3 | `engines.node` `>=22.23.4` no fija `<23` como recomienda `deployment.md` | BAJA | `package.json` | Fijar `>=22 <23` |
+| 4 | Dominio real, URL de Facebook, logo original, validación legal y fotografía definitiva | Pendiente externo | `site.ts`, `public/`, páginas legales | Antes de producción |
 
-> Las observaciones MEDIA/BAJA fueron emitidas por el Auditor y aceptadas según la política del ciclo (`accept_medium_observations: true`). No bloquean la entrega de esta primera presentación.
+> **Resueltas en la iteración 2 (commit `d3abd20`):** F1 (metadato de `/privacidad` interpolado desde `site.name`) y F3 (anillo de foco doble carbón/gold-light con contraste ≥3:1 sobre claro y oscuro). Las 3 observaciones BAJA restantes quedan documentadas y no bloquean la presentación.
 
 ---
 
@@ -257,4 +257,5 @@ Conservar `/aviso-legal` y `/privacidad`, adaptarlas a Lex&B y marcarlas como pe
 |-----------|-------------------|
 | Plan | `reports/2026-11-30_lexb-plan.md` |
 | 1 (ejecución + auditoría) | `reports/2026-11-30_lexb-iter1.md` |
+| 2 (corrección + auditoría) | `reports/2026-11-30_lexb-iter2.md` |
 | Final | `reports/FINAL_2026-11-30_lexb.md` |
