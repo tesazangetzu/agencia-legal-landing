@@ -2,52 +2,63 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/ui/Container.astro";
 import { site } from "@/data/site";
+import { whatsappUrl } from "@/lib/seo";
 ---
 
 <BaseLayout
   title={`Política de privacidad | ${site.name}`}
-  description="Cómo trata Lex Aurea los datos de contacto recibidos a través de este sitio."
+  description={`Cómo trata ${site.name} la información de contacto recibida a través de este sitio.`}
   canonical="/privacidad"
 >
   <Container>
     <article class="prose-legal py-16 lg:py-24">
-      <h1 class="font-display text-display-lg font-semibold text-ink">
+      <h1 class="font-display text-display-lg font-semibold text-carbon">
         Política de privacidad
       </h1>
-      <p class="text-sm text-muted">Última actualización: 19 de noviembre de 2026</p>
+      <p class="text-sm text-muted-ink">
+        Última actualización: 30 de noviembre de 2026
+      </p>
       <p
-        class="border-l-2 border-brass bg-sand px-4 py-3 text-sm text-graphite"
+        class="border-l-2 border-gold-ink bg-warm-white px-4 py-3 text-sm text-graphite"
       >
-        Plantilla de ejemplo. Requiere revisión legal antes de publicar.
+        Texto provisional. Requiere validación legal antes de publicar.
       </p>
 
       <h2>Responsable del tratamiento</h2>
       <p>
-        {site.legalName}, con domicilio en {site.address.street},
-        {site.address.district}, {site.address.city}, {site.address.country}, es
-        responsable de los datos personales que recibimos por los canales de
-        contacto directo publicados en este sitio. Puedes escribirnos a
-        <a href={`mailto:${site.email}`}>{site.email}</a>.
+        {site.name} — {site.descriptor} es responsable de la información de
+        contacto que recibimos por los canales publicados en este sitio. Los
+        datos de identificación del titular están pendientes de confirmación.
+        Puedes escribirnos a
+        <a href={`mailto:${site.email}`}>{site.email}</a> o por WhatsApp al
+        <a
+          href={whatsappUrl("general")}
+          target="_blank"
+          rel="noopener noreferrer"
+          >{site.whatsapp}
+          <span class="sr-only">(se abre en una pestaña nueva)</span></a
+        >.
       </p>
 
       <h2>Datos que tratamos</h2>
       <p>
-        El formulario de este sitio es una demostración: <strong>no envía ni
-        almacena información</strong>. Los campos que ves no se transmiten a
-        ningún servidor, base de datos ni servicio de terceros.
+        El formulario de este sitio es una demostración: <strong
+          >no envía ni almacena información</strong
+        >. Los campos que ves no se transmiten a ningún servidor, base de datos
+        ni servicio de terceros.
       </p>
       <p>
-        Solo tratamos los datos que decidas compartir voluntariamente cuando nos
-        contactas por correo electrónico, teléfono o WhatsApp, como tu nombre,
-        datos de contacto y el contenido de tu consulta.
+        Solo tratamos la información que decidas compartir voluntariamente
+        cuando nos contactas por correo electrónico o WhatsApp, como tu nombre,
+        tus datos de contacto y el contenido de tu consulta.
       </p>
 
       <h2>Finalidad y base legal</h2>
       <p>
-        Utilizamos esos datos para responder a tu consulta, evaluar si podemos
-        asumir el encargo y, si corresponde, gestionar la relación profesional.
-        La base legal es tu consentimiento al iniciar el contacto y, cuando
-        exista un encargo, la ejecución de la relación contractual.
+        Utilizamos esa información para responder a tu consulta, evaluar si
+        podemos asumir el encargo y, si corresponde, gestionar la relación
+        profesional. La base legal es tu consentimiento al iniciar el contacto
+        y, cuando exista un encargo, la ejecución de la relación contractual.
       </p>
 
       <h2>Conservación</h2>
@@ -83,8 +94,7 @@ import { site } from "@/data/site";
       <h2>Contacto</h2>
       <p>
         Para cualquier consulta sobre privacidad, escríbenos a
-        <a href={`mailto:${site.email}`}>{site.email}</a> o llámanos al
-        <a href={site.phoneHref}>{site.phone}</a>.
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
     </article>
   </Container>

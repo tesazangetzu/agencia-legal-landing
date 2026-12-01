@@ -2,32 +2,41 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/ui/Container.astro";
 import { site } from "@/data/site";
+import { whatsappUrl } from "@/lib/seo";
 ---
 
 <BaseLayout
   title={`Aviso legal | ${site.name}`}
-  description="Información legal sobre el titular del sitio, condiciones de uso y responsabilidad."
+  description="Información legal provisional sobre el titular del sitio, condiciones de uso y responsabilidad."
   canonical="/aviso-legal"
 >
   <Container>
     <article class="prose-legal py-16 lg:py-24">
-      <h1 class="font-display text-display-lg font-semibold text-ink">
+      <h1 class="font-display text-display-lg font-semibold text-carbon">
         Aviso legal
       </h1>
-      <p class="text-sm text-muted">Última actualización: 19 de noviembre de 2026</p>
+      <p class="text-sm text-muted-ink">
+        Última actualización: 30 de noviembre de 2026
+      </p>
       <p
-        class="border-l-2 border-brass bg-sand px-4 py-3 text-sm text-graphite"
+        class="border-l-2 border-gold-ink bg-warm-white px-4 py-3 text-sm text-graphite"
       >
-        Plantilla de ejemplo. Requiere revisión legal antes de publicar.
+        Texto provisional. Requiere validación legal antes de publicar.
       </p>
 
       <h2>Titular del sitio</h2>
       <p>
-        Este sitio es operado por {site.legalName}, con domicilio en
-        {site.address.street}, {site.address.district}, {site.address.city},
-        {site.address.country}. Puedes contactarnos en
-        <a href={`mailto:${site.email}`}>{site.email}</a> o al
-        <a href={site.phoneHref}>{site.phone}</a>.
+        Este sitio es operado por {site.name} — {site.descriptor}. Los datos de
+        identificación del titular están pendientes de confirmación. Puedes
+        contactarnos en
+        <a href={`mailto:${site.email}`}>{site.email}</a> o por WhatsApp al
+        <a
+          href={whatsappUrl("general")}
+          target="_blank"
+          rel="noopener noreferrer"
+          >{site.whatsapp}
+          <span class="sr-only">(se abre en una pestaña nueva)</span></a
+        >.
       </p>
 
       <h2>Condiciones de uso</h2>
@@ -35,7 +44,7 @@ import { site } from "@/data/site";
         El contenido de este sitio tiene carácter informativo y no constituye
         asesoría legal para un caso concreto. La relación profesional se
         formaliza únicamente mediante un encargo aceptado por escrito por el
-        despacho.
+        estudio.
       </p>
       <p>
         El acceso al sitio no crea una relación abogado-cliente. No envíes
@@ -45,8 +54,8 @@ import { site } from "@/data/site";
       <h2>Propiedad intelectual</h2>
       <p>
         Los textos, marcas, composiciones visuales y demás elementos de este
-        sitio pertenecen a {site.legalName} o se utilizan con autorización. No
-        se permite su reproducción total o parcial sin consentimiento previo.
+        sitio pertenecen a {site.name} o se utilizan con autorización. No se
+        permite su reproducción total o parcial sin consentimiento previo.
       </p>
 
       <h2>Limitación de responsabilidad</h2>
@@ -56,17 +65,17 @@ import { site } from "@/data/site";
         situaciones posibles. El uso de la información es responsabilidad de
         quien la consulta.
       </p>
+
+      <h2>Enlaces de terceros</h2>
       <p>
         Este sitio puede incluir enlaces a páginas de terceros. No controlamos
-        su contenido ni asumimos responsabilidad por sus prácticas o
-        políticas.
+        su contenido ni asumimos responsabilidad por sus prácticas o políticas.
       </p>
 
-      <h2>Legislación aplicable</h2>
+      <h2>Contacto</h2>
       <p>
-        Este aviso se rige por la legislación de la República del Perú. Cualquier
-        controversia derivada del uso del sitio se somete a los tribunales
-        competentes de {site.city}.
+        Para cualquier consulta relacionada con este aviso, escríbenos a
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
     </article>
   </Container>

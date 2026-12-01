@@ -1,23 +1,32 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
 import { navigation, site } from "@/data/site";
 
-const base = Astro.url.pathname === "/" ? "" : "/";
-const navHref = (href: string) => (href.startsWith("#") ? `${base}${href}` : href);
+const isHome = Astro.url.pathname === "/";
+const navHref = (href: string) => (isHome ? href : `/${href}`);
 ---
 
-<header class="sticky top-0 z-50 border-b border-line bg-ivory/95 backdrop-blur">
+<header
+  class="site-header sticky top-0 z-50"
+  data-site-header
+  data-state={isHome ? "top" : "scrolled"}
+  data-transparent={isHome ? "true" : undefined}
+>
   <Container>
-    <div class="flex h-20 items-center justify-between gap-6">
-      <a href={navHref("#inicio")} class="group inline-flex items-baseline gap-3">
+    <div class="flex h-20 items-center justify-between gap-4">
+      <a
+        href={navHref("#inicio")}
+        class="inline-flex min-h-11 flex-col justify-center rounded-sm focus-visible:outline-gold-light"
+      >
         <span
-          class="font-display text-2xl font-semibold uppercase tracking-[0.08em] text-ink"
+          class="font-display text-2xl font-semibold tracking-[0.08em] text-ivory"
           >{site.name}</span
         >
         <span
-          class="hidden text-[0.625rem] uppercase tracking-[0.2em] text-muted sm:inline"
-          >Abogados</span
+          class="text-[0.625rem] uppercase tracking-[0.2em] text-gold-light"
+          >{site.descriptor}</span
         >
       </a>
 
@@ -28,7 +37,7 @@ const navHref = (href: string) => (href.startsWith("#") ? `${base}${href}` : hre
               <li>
                 <a
                   href={navHref(item.href)}
-                  class="text-sm text-graphite transition-colors duration-150 hover:text-brass-deep motion-reduce:transition-none"
+                  class="text-sm text-ivory/90 transition-colors duration-150 hover:text-gold-light focus-visible:outline-gold-light motion-reduce:transition-none"
                 >
                   {item.label}
                 </a>
@@ -39,33 +48,22 @@ const navHref = (href: string) => (href.startsWith("#") ? `${base}${href}` : hre
       </nav>
 
       <div class="hidden lg:block">
-        <Button href={navHref("#contacto")}>Agendar consulta</Button>
+        <Button href={navHref("#contacto")} variant="gold"
+          >Solicitar asesoría</Button
+        >
       </div>
 
       <details class="group relative lg:hidden" data-mobile-menu>
         <summary
-          class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-sm border border-line px-4 text-sm text-ink transition-colors duration-150 hover:border-brass-deep motion-reduce:transition-none [&::-webkit-details-marker]:hidden"
+          class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-sm border border-gold-light/40 px-4 text-sm text-ivory transition-colors duration-150 hover:border-gold-light focus-visible:outline-gold-light motion-reduce:transition-none [&::-webkit-details-marker]:hidden"
           aria-expanded="false"
         >
+          <Icon name="menu" class="h-5 w-5" />
           Menú
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            aria-hidden="true"
-            class="transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
-          >
-            <path d="m6 9 6 6 6-6"></path>
-          </svg>
         </summary>
 
         <div
-          class="absolute right-0 mt-3 w-72 rounded-sm border border-line bg-ivory p-5 shadow-lift"
+          class="absolute right-0 mt-3 w-72 max-w-[calc(100vw-2.5rem)] rounded-sm border border-gold/20 bg-carbon p-5 shadow-lift"
         >
           <nav aria-label="Navegación móvil">
             <ul class="space-y-1">
@@ -74,7 +72,7 @@ const navHref = (href: string) => (href.startsWith("#") ? `${base}${href}` : hre
                   <li>
                     <a
                       href={navHref(item.href)}
-                      class="flex min-h-11 items-center rounded-sm px-3 text-sm text-graphite transition-colors duration-150 hover:bg-sand hover:text-ink motion-reduce:transition-none"
+                      class="flex min-h-11 items-center rounded-sm px-3 text-sm text-ivory/90 transition-colors duration-150 hover:bg-graphite hover:text-gold-light focus-visible:outline-gold-light motion-reduce:transition-none"
                     >
                       {item.label}
                     </a>
@@ -83,8 +81,12 @@ const navHref = (href: string) => (href.startsWith("#") ? `${base}${href}` : hre
               }
             </ul>
           </nav>
-          <div class="mt-4 border-t border-line pt-4">
-            <Button href={navHref("#contacto")} class="w-full">Agendar consulta</Button>
+          <div class="mt-4 border-t border-gold/15 pt-4">
+            <Button
+              href={navHref("#contacto")}
+              variant="gold"
+              class="w-full">Solicitar asesoría</Button
+            >
           </div>
         </div>
       </details>
@@ -93,6 +95,15 @@ const navHref = (href: string) => (href.startsWith("#") ? `${base}${href}` : hre
 </header>
 
 <script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  if (header && header.dataset.transparent === "true") {
+    const updateHeader = () => {
+      header.dataset.state = window.scrollY < 24 ? "top" : "scrolled";
+    };
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+  }
+
   const menu = document.querySelector<HTMLDetailsElement>("[data-mobile-menu]");
   if (menu) {
     const summary = menu.querySelector("summary");

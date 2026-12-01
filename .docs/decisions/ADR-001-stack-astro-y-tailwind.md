@@ -4,7 +4,7 @@
 **Fecha:** 2026-11-19
 
 **Contexto:**
-El proyecto es una landing de una sola página para un despacho de abogados. El contenido es mayoritariamente estático, el tráfico esperado es de móvil y el objetivo principal es captar contactos. No hay requisitos de backend, autenticación, datos dinámicos ni personalización por usuario. Se necesita un stack que produzca HTML rápido, permita componentes reutilizables y mantenga el costo de mantenimiento bajo para un equipo pequeño.
+El proyecto es una landing de una sola página para un estudio jurídico. El contenido es mayoritariamente estático, el tráfico esperado es de móvil y el objetivo principal es captar contactos. No hay requisitos de backend, autenticación, datos dinámicos ni personalización por usuario. Se necesita un stack que produzca HTML rápido, permita componentes reutilizables y mantenga el costo de mantenimiento bajo para un equipo pequeño.
 
 Se evaluaron frameworks con islas y generadores puramente estáticos. El criterio de decisión fue: mínimo JavaScript enviado, buena ergonomía de componentes, SEO técnico sencillo y despliegue estático sin adaptadores.
 

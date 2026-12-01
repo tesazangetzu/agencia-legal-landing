@@ -1,37 +1,26 @@
 export const site = {
-  name: "Lex Aurea",
-  legalName: "Lex Aurea Abogados",
-  tagline: "Asesoría legal con criterio y cercanía",
+  name: "Lex&B",
+  descriptor: "Estudio Jurídico",
+  tagline: "Claridad y estrategia para resolver tus desafíos legales",
   description:
-    "Despacho de abogados en Lima, Perú. Asesoría en derecho corporativo, civil y laboral para empresas y personas, con criterio estratégico y trato directo.",
-  url: "https://lexaurea.example",
+    "Estudio jurídico en Perú. Asesoría en negociación de deudas, derecho civil, familia y penal, con atención personalizada y remota.",
+  url: "https://lexb.example", // PLACEHOLDER — reemplazar antes de producción
   locale: "es_PE",
-  city: "Lima",
-  country: "Perú",
-  countryCode: "PE",
-  email: "contacto@lexaurea.example",
-  phone: "+51 999 999 999",
-  phoneHref: "tel:+51999999999",
-  whatsapp: "+51 999 999 999",
-  whatsappHref: "https://wa.me/51999999999",
-  address: {
-    street: "Av. Rivera Navarrete 475, piso 12",
-    district: "San Isidro",
-    city: "Lima",
-    country: "Perú",
-    countryCode: "PE",
+  email: "lexb331@gmail.com",
+  whatsapp: "+51 968 366 603",
+  whatsappHref: "https://wa.me/51968366603",
+  modality: "Atención remota",
+  social: {
+    facebook: { name: "Lex&B", url: null }, // URL pendiente — no renderizar enlace roto
   },
-  hours: "Lunes a viernes, 9:00–18:00 (GMT-5)",
-  openingHours: "Mo-Fr 09:00-18:00",
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Av.+Rivera+Navarrete+475+San+Isidro+Lima",
   ogImage: "/og-image.png",
+  areaServed: "PE",
+  themeColor: "#171717",
 } as const;
 
 export const navigation = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Nosotros", href: "#nosotros" },
   { label: "Servicios", href: "#servicios" },
-  { label: "Equipo", href: "#equipo" },
-  { label: "Proceso", href: "#proceso" },
-  { label: "FAQ", href: "#faq" },
   { label: "Contacto", href: "#contacto" },
 ] as const;

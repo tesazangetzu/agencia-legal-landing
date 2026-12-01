@@ -4,7 +4,7 @@
 **Fecha:** 2026-11-19
 
 **Contexto:**
-El despacho necesita una presencia digital creíble y rápida de publicar. El alcance confirmado por el programador excluye backend, base de datos, autenticación, CMS, pagos, blog e i18n. El formulario de contacto debe existir visualmente para completar la propuesta de la landing y validar el diseño con el cliente, pero **no debe enviar ni almacenar datos** en esta fase.
+El estudio jurídico necesita una presencia digital creíble y rápida de publicar. El alcance confirmado por el programador excluye backend, base de datos, autenticación, CMS, pagos, blog e i18n. El formulario de contacto debe existir visualmente para completar la propuesta de la landing y validar el diseño con el cliente, pero **no debe enviar ni almacenar datos** en esta fase.
 
 La decisión afecta a la arquitectura completa: si el formulario enviara datos, habría que resolver validación en servidor, antispam, almacenamiento, notificaciones y protección de datos personales. Nada de eso está en el MVP.
 
@@ -14,14 +14,15 @@ Construir una **landing 100 % estática** y tratar el formulario como **maqueta 
 
 Reglas vinculantes:
 
-1. El formulario muestra los campos definitivos: nombre, correo, teléfono (opcional), área de interés (select) y mensaje.
+1. El formulario muestra los campos aprobados en el brief Lex&B: nombre, número de WhatsApp, correo electrónico (opcional), área legal de interés (select), mensaje breve y casilla de aceptación de política de privacidad.
 2. No tiene `action` hacia un servicio externo ni realiza `fetch`/`XMLHttpRequest`.
-3. El botón se implementa como `type="button"` o, si se usa `type="submit"`, el `submit` se cancela y se muestra un mensaje local.
-4. Un aviso visible junto al formulario indica: *"Formulario de demostración. En esta versión no se envían datos."*
+3. El botón se implementa como `type="button"` o, si se usa `type="submit"`, el `submit` se cancela y se muestra un mensaje local. No se simulan envíos exitosos.
+4. Un aviso visible junto al formulario indica: *"No compartas documentos, contraseñas ni información confidencial en este formulario. La información inicial permitirá coordinar el primer contacto."* Además se identifica como formulario de demostración que no envía datos.
 5. No se recogen datos en `localStorage`, cookies ni analítica.
-6. Los enlaces de contacto alternativos (teléfono, correo, WhatsApp) sí son reales y utilizables.
+6. Los enlaces de contacto alternativos (WhatsApp, correo) sí son reales y utilizables.
 7. El sitio completo se genera en build time; no existe `src/pages/api/`, middleware ni funciones de Vercel.
 8. No se crean `.docs/api/` ni `.docs/database/` porque no hay contratos ni persistencia que documentar.
+9. No se solicitan DNI, patrimonio, estado civil, ingresos ni detalles financieros sensibles.
 
 El formulario debe mantener la semántica y accesibilidad de un formulario real (labels, `autocomplete`, estados de foco, mensajes de error visuales si se implementan) para que sustituirlo por uno funcional en el futuro no requiera rehacer la UI.
 

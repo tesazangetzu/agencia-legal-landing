@@ -1,0 +1,53 @@
+---
+import Container from "@/components/ui/Container.astro";
+import Icon from "@/components/ui/Icon.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { differentiators } from "@/data/differentiators";
+---
+
+<section
+  id="diferencial"
+  aria-labelledby="diff-title"
+  data-reveal
+  class="bg-ivory py-16 lg:py-[6.5rem]"
+>
+  <Container>
+    <SectionHeading
+      eyebrow="Diferencial"
+      title="Una forma más práctica de abordar los desafíos legales."
+      titleId="diff-title"
+      align="center"
+    />
+
+    <div class="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-0">
+      {
+        differentiators.map((item, index) => (
+          <div
+            class:list={[
+              "relative px-0 lg:px-8",
+              index > 0 && "border-t border-line pt-10 lg:border-t-0 lg:border-l lg:pt-0",
+            ]}
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="font-display text-4xl font-semibold text-gold-ink"
+                aria-hidden="true"
+              >
+                {item.number}
+              </span>
+              <span class="flex h-11 w-11 items-center justify-center rounded-full border border-line text-gold-ink">
+                <Icon name={item.icon} class="h-5 w-5" />
+              </span>
+            </div>
+            <h3 class="mt-6 font-display text-display-md text-carbon">
+              {item.title}
+            </h3>
+            <p class="mt-3 max-w-[34ch] text-body text-muted-ink">
+              {item.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>

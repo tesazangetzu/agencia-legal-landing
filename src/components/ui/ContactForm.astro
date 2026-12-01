@@ -1,0 +1,134 @@
+---
+import Card from "@/components/ui/Card.astro";
+import Button from "@/components/ui/Button.astro";
+
+interface Props {
+  areaOptions: string[];
+}
+
+const { areaOptions } = Astro.props;
+
+const labelClass = "block text-sm font-medium text-carbon";
+const requiredMark = "font-normal text-muted-ink";
+const fieldClass =
+  "mt-2 min-h-11 w-full rounded-sm border border-gray bg-warm-white px-3 py-2.5 text-body text-carbon transition-colors duration-150 placeholder:text-muted-ink focus:border-gold-ink focus-visible:outline-gold-ink motion-reduce:transition-none";
+---
+
+<Card>
+  <div
+    id="form-demo-note"
+    role="note"
+    class="border-l-2 border-gold-ink bg-ivory px-4 py-3 text-sm text-graphite"
+  >
+    <p>
+      <strong class="font-semibold text-carbon"
+        >Formulario de demostración.</strong
+      > En esta versión no se envían datos.
+    </p>
+    <p class="mt-2">
+      No compartas documentos, contraseñas ni información confidencial en este
+      formulario. La información inicial permitirá coordinar el primer contacto.
+    </p>
+  </div>
+
+  <form class="mt-6 grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="nombre" class={labelClass}>
+        Nombre <span class={requiredMark}>(obligatorio)</span>
+      </label>
+      <input
+        id="nombre"
+        name="nombre"
+        type="text"
+        autocomplete="name"
+        required
+        class={fieldClass}
+      />
+    </div>
+
+    <div>
+      <label for="whatsapp" class={labelClass}>
+        Número de WhatsApp <span class={requiredMark}>(obligatorio)</span>
+      </label>
+      <input
+        id="whatsapp"
+        name="whatsapp"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        required
+        class={fieldClass}
+      />
+    </div>
+
+    <div>
+      <label for="correo" class={labelClass}>
+        Correo electrónico <span class={requiredMark}>(opcional)</span>
+      </label>
+      <input
+        id="correo"
+        name="correo"
+        type="email"
+        autocomplete="email"
+        class={fieldClass}
+      />
+    </div>
+
+    <div>
+      <label for="area" class={labelClass}>
+        Área legal de interés <span class={requiredMark}>(obligatorio)</span>
+      </label>
+      <select id="area" name="area" required class={fieldClass}>
+        <option value="" disabled selected>Selecciona un área</option>
+        {
+          areaOptions.map((option) => (
+            <option value={option}>{option}</option>
+          ))
+        }
+      </select>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="mensaje" class={labelClass}>
+        Mensaje breve <span class={requiredMark}>(obligatorio)</span>
+      </label>
+      <textarea
+        id="mensaje"
+        name="mensaje"
+        rows="4"
+        required
+        class:list={[fieldClass, "resize-y"]}
+      ></textarea>
+    </div>
+
+    <div class="flex items-start gap-3 sm:col-span-2">
+      <input
+        id="privacidad"
+        name="privacidad"
+        type="checkbox"
+        required
+        class="mt-1 h-4 w-4 shrink-0 rounded-sm border border-gray accent-carbon"
+      />
+      <div class="text-sm text-graphite">
+        <label for="privacidad" class="font-medium text-carbon">
+          Acepto la política de privacidad
+          <span class={requiredMark}>(obligatorio)</span>.
+        </label>
+        <a
+          href="/privacidad"
+          class="ml-1 text-gold-ink underline underline-offset-4 hover:text-carbon"
+          >Leer la política</a
+        >
+      </div>
+    </div>
+
+    <div class="sm:col-span-2">
+      <Button type="button" variant="dark" ariaDescribedby="form-demo-note">
+        Enviar solicitud
+      </Button>
+      <p class="mt-3 text-xs text-muted-ink">
+        El botón no realiza ninguna petición de red.
+      </p>
+    </div>
+  </form>
+</Card>

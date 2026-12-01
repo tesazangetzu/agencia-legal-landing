@@ -4,22 +4,65 @@ import { cn } from "@/lib/cn";
 interface Props {
   eyebrow: string;
   title: string;
+  titleId?: string;
   description?: string;
+  tone?: "light" | "dark";
+  align?: "left" | "center";
   class?: string;
 }
 
-const { eyebrow, title, description, class: className } = Astro.props;
+const {
+  eyebrow,
+  title,
+  titleId,
+  description,
+  tone = "light",
+  align = "left",
+  class: className,
+} = Astro.props;
+
+const isDark = tone === "dark";
 ---
 
-<div class={cn("max-w-[62ch]", className)}>
-  <p class="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-brass-deep">
-    <span class="h-px w-8 bg-brass" aria-hidden="true"></span>
+<div
+  class={cn(
+    "max-w-[62ch]",
+    align === "center" && "mx-auto text-center",
+    className,
+  )}
+>
+  <p
+    class={cn(
+      "flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em]",
+      align === "center" && "justify-center",
+      isDark ? "text-gold-light" : "text-gold-ink",
+    )}
+  >
+    <span
+      class={cn("h-px w-8", isDark ? "bg-gold-light" : "bg-gold-ink")}
+      aria-hidden="true"></span>
     {eyebrow}
   </p>
-  <h2 class="mt-5 font-display text-display-lg text-ink">{title}</h2>
+  <h2
+    id={titleId}
+    class={cn(
+      "mt-5 font-display text-display-lg",
+      isDark ? "text-ivory" : "text-carbon",
+    )}
+  >
+    {title}
+  </h2>
   {
     description && (
-      <p class="mt-5 max-w-[60ch] text-body-lg text-graphite">{description}</p>
+      <p
+        class={cn(
+          "mt-5 max-w-[60ch] text-body-lg",
+          align === "center" && "mx-auto",
+          isDark ? "text-gray" : "text-muted-ink",
+        )}
+      >
+        {description}
+      </p>
     )
   }
 </div>

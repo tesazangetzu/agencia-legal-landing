@@ -1,0 +1,38 @@
+---
+import Container from "@/components/ui/Container.astro";
+import Button from "@/components/ui/Button.astro";
+import { whatsappUrl } from "@/lib/seo";
+---
+
+<section
+  id="cta"
+  aria-labelledby="cta-title"
+  data-reveal
+  class="bg-black-deep py-16 text-ivory lg:py-[6.5rem]"
+>
+  <Container>
+    <div class="mx-auto max-w-[52ch] text-center">
+      <div class="mb-8 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-12 bg-gold"></span>
+        <span class="h-1.5 w-1.5 bg-gold"></span>
+        <span class="h-px w-12 bg-gold"></span>
+      </div>
+
+      <h2 id="cta-title" class="font-display text-display-lg text-ivory">
+        Tu situación merece una estrategia clara.
+      </h2>
+      <p class="mx-auto mt-5 max-w-[46ch] text-body-lg text-ivory/80">
+        Conversemos sobre tus necesidades legales y descubre cómo podemos
+        orientarte.
+      </p>
+
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <Button href="#contacto" variant="gold">Contactar con Lex&amp;B</Button>
+        <Button href={whatsappUrl("general")} variant="outline-light" target="_blank">
+          Escribir por WhatsApp
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>
