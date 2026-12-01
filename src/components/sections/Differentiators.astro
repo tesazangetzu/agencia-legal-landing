@@ -28,17 +28,9 @@ import { differentiators } from "@/data/differentiators";
               index > 0 && "border-t border-line pt-10 lg:border-t-0 lg:border-l lg:pt-0",
             ]}
           >
-            <div class="flex items-center justify-between">
-              <span
-                class="font-display text-4xl font-semibold text-gold-ink"
-                aria-hidden="true"
-              >
-                {item.number}
-              </span>
-              <span class="flex h-11 w-11 items-center justify-center rounded-full border border-line text-gold-ink">
-                <Icon name={item.icon} class="h-5 w-5" />
-              </span>
-            </div>
+            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-line text-gold-ink">
+              <Icon name={item.icon} class="h-5 w-5" />
+            </span>
             <h3 class="mt-6 font-display text-display-md text-carbon">
               {item.title}
             </h3>
