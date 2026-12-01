@@ -49,7 +49,6 @@ export interface DebtService {
 }
 
 export interface Differentiator {
-  number: string;
   title: string;
   description: string;
   icon: IconName;
