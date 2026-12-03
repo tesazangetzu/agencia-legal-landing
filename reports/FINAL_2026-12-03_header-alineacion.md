@@ -4,8 +4,21 @@
 > **Generado:** 2026-12-03
 > **Proyecto:** agencia-legal-landing (Lex&B — Estudio Jurídico)
 > **Stack:** Astro 7.4.x estático + Tailwind CSS 4.3.x + TypeScript strict
-> **Iteraciones realizadas:** 1
+> **Iteraciones realizadas:** 2
 > **Veredicto final:** ⚠️ APROBADO CON OBSERVACIONES (sin fallas ALTA/CRÍTICA)
+
+---
+
+## Actualización — iteración 2 (imagen reemplazada)
+
+Tras la entrega inicial, el programador reemplazó `public/images/logo-without-bg.png` por una nueva versión de **500×190** (ratio 2.632; antes 624×245 / 2.547). Para mantener la consistencia se aplicó una corrección acotada:
+
+- `src/data/site.ts`: `logo.width`/`height` actualizados a **500×190** (coinciden con el archivo real).
+- `src/components/layout/Header.astro`: offset óptico recalibrado de `translate-y-0.5` (2 px) a `translate-y-[3px]`.
+- Verificación: atributos = dimensiones naturales (500×190); ratio renderizado 2.632 sin deformación; Δ wordmark vs navegación **0.91 px** (desktop) y **0.16 px** (móvil); `astro check` 0/0/0; `astro build` 4 páginas.
+- Pendiente documental: ADR-007 y `structure.md` aún citan 624×245; el Architect debe actualizarlos.
+
+Reporte de la iteración: `reports/2026-12-03_header-alineacion-iter2.md`.
 
 ---
 
