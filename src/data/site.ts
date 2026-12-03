@@ -19,6 +19,12 @@ export const site = {
     height: 245,
     alt: "Lex&B — Estudio Jurídico",
   },
+  insignia:{
+    src: "/images/logo-insignia-without-bg.png",
+    width: 262,
+    height: 244,
+    alt: "Lex&B — Estudio Jurídico",
+  },
   ogImage: "/og-image.png",
   ogTitle: "Lex&B | Estudio Jurídico",
   ogDescription: "Soluciones legales. Estrategias que generan confianza.",
