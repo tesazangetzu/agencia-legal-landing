@@ -6,7 +6,7 @@
 
 **Marca:** **Lex&B** — **Estudio Jurídico**.
 
-> El rebrand es aprobado y vinculante (ver `decisions/ADR-006-identidad-visual-lexb.md`). La marca, el descriptor, los metadatos y los datos de contacto derivan de un único punto de configuración: `src/data/site.ts`. Reemplazar la marca en el futuro es una edición de ese archivo (más los assets en `public/`), no una búsqueda global en el código. El logotipo es tipográfico provisional hasta que el cliente entregue el archivo original.
+> El rebrand es aprobado y vinculante (ver `decisions/ADR-006-identidad-visual-lexb.md`). La marca, el descriptor, los metadatos y los datos de contacto derivan de un único punto de configuración: `src/data/site.ts`. Reemplazar la marca en el futuro es una edición de ese archivo (más los assets en `public/`), no una búsqueda global en el código. El logotipo es el **archivo real entregado por el cliente** (PNG con transparencia, ver `decisions/ADR-007-logo-definitivo-y-favicons.md`).
 
 ---
 
@@ -70,7 +70,7 @@ Una landing pública de una sola ruta principal (`/`), en español, con estas se
 
 | # | Sección | Composición |
 |---|---------|-------------|
-| A | **Navbar** | Logo tipográfico Lex&B, descriptor "Estudio Jurídico", enlaces Inicio/Nosotros/Servicios/Contacto, botón "Solicitar asesoría"; transparente sobre hero, sólida al hacer scroll; menú móvil funcional |
+| A | **Navbar** | Logo real Lex&B (PNG con transparencia, incluye descriptor), enlaces Inicio/Nosotros/Servicios/Contacto, botón "Solicitar asesoría"; transparente sobre hero, sólida al hacer scroll; menú móvil funcional |
 | B | **Hero** | Fondo oscuro, imagen arquitectónica a la derecha con overlay, etiqueta, `h1`, texto, CTA a WhatsApp y CTA a servicios; ~85–100% de la altura del viewport |
 | C | **Presentación** | Fondo marfil, título editorial + texto en dos columnas, detalles dorados, imagen de apoyo |
 | D | **Servicio destacado — Negociación de deudas** | Fondo oscuro, dos columnas, lista de servicios, mensaje destacado y CTA a WhatsApp contextual |
@@ -79,7 +79,7 @@ Una landing pública de una sola ruta principal (`/`), en español, con estas se
 | G | **Metodología de atención** | Cuatro pasos (01 Primer contacto, 02 Evaluación, 03 Estrategia, 04 Acompañamiento); timeline horizontal en desktop y vertical en móvil |
 | H | **CTA final** | Fondo oscuro, título, texto y dos botones (contacto y WhatsApp) |
 | I | **Contacto** | WhatsApp, correo, modalidad remota, Facebook y formulario visual no funcional con aviso de privacidad |
-| J | **Footer** | Wordmark, descripción breve, navegación, áreas, contacto, enlaces legales provisionales y copyright |
+| J | **Footer** | Logo real, descripción breve, navegación, áreas, contacto, enlaces legales provisionales y copyright |
 
 Páginas legales mínimas (provisionales, pendientes de validación legal):
 
@@ -138,7 +138,7 @@ El MVP **no incluye**:
 
 ## Identidad visual (resumen)
 
-La identidad Lex&B es **editorial jurídica contemporánea**: fondos negro carbón y marfil, acento dorado champán metálico, tipografía serif de display y sans de lectura. Los tokens y reglas están en `architecture/styling.md` y la decisión en `decisions/ADR-006-identidad-visual-lexb.md`.
+La identidad Lex&B es **editorial jurídica contemporánea**: fondos negro carbón y marfil, acento dorado champán metálico, tipografía serif de display y sans de lectura, y el logo real entregado por el cliente. Los tokens y reglas están en `architecture/styling.md`; las decisiones en `decisions/ADR-006-identidad-visual-lexb.md` y `decisions/ADR-007-logo-definitivo-y-favicons.md`.
 
 | Token | Valor base | Uso |
 |-------|-----------|-----|

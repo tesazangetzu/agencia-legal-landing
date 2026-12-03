@@ -13,7 +13,21 @@ export const site = {
   social: {
     facebook: { name: "Lex&B", url: null }, // URL pendiente — no renderizar enlace roto
   },
+  logo: {
+    src: "/images/logo-without-bg.png",
+    width: 500,
+    height: 190,
+    alt: "Lex&B — Estudio Jurídico",
+  },
+  insignia:{
+    src: "/images/logo-insignia-without-bg.png",
+    width: 262,
+    height: 244,
+    alt: "Lex&B — Estudio Jurídico",
+  },
   ogImage: "/og-image.png",
+  ogTitle: "Lex&B | Estudio Jurídico",
+  ogDescription: "Soluciones legales. Estrategias que generan confianza.",
   areaServed: "PE",
   themeColor: "#171717",
 } as const;

@@ -23,12 +23,15 @@ const linkClass =
   <Container>
     <div class="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4 lg:py-20">
       <div>
-        <p class="font-display text-2xl font-semibold tracking-[0.08em]">
-          {site.name}
-        </p>
-        <p class="mt-1 text-[0.625rem] uppercase tracking-[0.2em] text-gold-light">
-          {site.descriptor}
-        </p>
+        <img
+          src={site.logo.src}
+          alt={site.logo.alt}
+          width={site.logo.width}
+          height={site.logo.height}
+          class="h-12 w-auto object-contain"
+          loading="lazy"
+          decoding="async"
+        />
         <p class="mt-4 max-w-[30ch] text-sm leading-relaxed text-ivory/75">
           {site.tagline}. {site.modality}.
         </p>

@@ -25,6 +25,8 @@ Adoptar la identidad **Lex&B — Estudio Jurídico**:
 - **Iconografía:** lineal minimalista (Lucide o equivalente), SVG inline; sin fuente de iconos.
 - **Logo:** wordmark tipográfico **Lex&B** provisional (Cormorant Garamond, tracking amplio), reemplazable por el archivo original del cliente. Monograma opcional para favicon.
 
+> **Actualización 2026-12-01:** el cliente entregó el logo definitivo y el set de favicons. La landing usa el PNG real con transparencia (`public/images/logo-without-bg.png`). Esta enmienda no cambia la identidad, la paleta ni la tipografía; el detalle se registra en [ADR-007](ADR-007-logo-definitivo-y-favicons.md), que **complementa** (no supersede) a ADR-006.
+
 ### Paleta aprobada
 
 | Rol | Hex | Token |
@@ -108,7 +110,7 @@ Se **retiran** Equipo, Testimonios y FAQ, que no forman parte del brief Lex&B.
 - Cormorant Garamond tiene menor legibilidad en cuerpos pequeños; se limita a display y títulos.
 - El dorado de marca no cumple AA como texto sobre claro; exige disciplina y el token `gold-ink`.
 - La estética editorial exige buen copy e imágenes de calidad; sin ellas el diseño se percibe vacío.
-- El wordmark es provisional hasta que el cliente entregue el logo real.
+- El wordmark provisional quedó reemplazado por el logo definitivo del cliente (ver ADR-007).
 - La URL de Facebook y el dominio están pendientes; no se pueden publicar enlaces definitivos.
 - La migración desde Lex Aurea implica retirar secciones y datos existentes, con riesgo de referencias huérfanas si no se revisa `index.astro`.
 
