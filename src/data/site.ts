@@ -15,8 +15,8 @@ export const site = {
   },
   logo: {
     src: "/images/logo-without-bg.png",
-    width: 624,
-    height: 245,
+    width: 500,
+    height: 190,
     alt: "Lex&B — Estudio Jurídico",
   },
   insignia:{

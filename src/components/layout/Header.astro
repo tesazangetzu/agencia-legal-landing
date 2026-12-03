@@ -20,13 +20,13 @@ const navHref = (href: string) => (isHome ? href : `/${href}`);
         href={navHref("#inicio")}
         class="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-gold-light"
       >
-        {/* translate-y-0.5 (2px): el wordmark tiene más relleno transparente arriba que abajo, por lo que su centro óptico queda ~2px por encima del centro geométrico a 40–48px. */}
+        {/* translate-y-[3px]: el logo (500×190) tiene más relleno transparente arriba que abajo; el wordmark queda ~13.5px sobre el centro geométrico a tamaño nativo (~2.8–3.4px a 40–48px de alto renderizado). 3px lo alinea con la navegación/CTA. */}
         <img
           src={site.logo.src}
           alt={site.logo.alt}
           width={site.logo.width}
           height={site.logo.height}
-          class="h-10 w-auto translate-y-0.5 object-contain sm:h-11 lg:h-12"
+          class="h-10 w-auto translate-y-[3px] object-contain sm:h-11 lg:h-12"
           decoding="async"
         />
       </a>
